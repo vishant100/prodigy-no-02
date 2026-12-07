@@ -1,36 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stopwatch</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DistroHub – Local Shop Distribution Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500&display=swap" rel="stylesheet">
-
 </head>
+
 <body>
-    <head>
-        <div id="header">
-            <h2>
-                STOPWATCH
-            </h2>
-        </div>
-    </head>
-<div class="container">
-    <div class="timer-Display">
-        00 : 00 : 00 : 00
-    </div>
-    <ul class="laps"></ul>
-      <div class="buttons">
-        <button id="startTimer" onclick="start()">Start</button>
-        <button id="pauseTimer" onclick="pause()">Pause</button>
-        <button id="resetTime" onclick="reset()">Reset</button>
-        <button id="restartTimer" onclick="restart()">Restart</button>
-        <button id="lap" onclick="lap()">Lap</button>
-        <button id="resetLap" onclick="resetLap()">Reset Laps</button>
+
+    <!-- Login screen (demo: any email + password of 4+ characters) -->
+    <div id="login" class="login">
+        <form id="loginForm" class="login-card" novalidate>
+            <div class="logo"><i class="fa-solid fa-truck-fast"></i> DistroHub</div>
+            <p class="mut">Sign in to manage products, shops and deliveries.</p>
+            <label>Email<input id="lEmail" type="email" value="admin@distrohub.com"></label>
+            <label>Password<input id="lPass" type="password" value="admin123"></label>
+            <small class="err" id="lErr"></small>
+            <button class="btn full">Sign in</button>
+        </form>
     </div>
 
-</div>
-<script src="script.js"></script>
+    <div class="app">
+        <aside id="sidebar" class="sidebar">
+            <div class="logo"><i class="fa-solid fa-truck-fast"></i> DistroHub</div>
+            <nav id="nav"></nav>
+            <button class="navlink" data-act="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <button class="icon" data-act="menu" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+                <div class="gsearch"><i class="fa-solid fa-magnifying-glass"></i>
+                    <input id="gsearch" placeholder="Search products, shops, orders…"></div>
+                <button class="icon" data-act="alerts" aria-label="Low stock alerts"><i class="fa-solid fa-bell"></i><b id="bell" class="dot"></b></button>
+                <button class="icon" data-act="theme" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+                <button class="profile" data-act="profile"><span id="avatar">A</span><em id="uname">Admin</em></button>
+            </header>
+            <main id="view"></main>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div id="modal-box" class="modal-box"></div>
+    </div>
+    <div id="toasts" class="toasts"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script src="script.js"></script>
 </body>
+
 </html>
